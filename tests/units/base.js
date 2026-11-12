@@ -72,6 +72,22 @@ test( 'Picker states', function() {
     ok( picker.get( 'start' ) === true, 'Started with trigger' )
 })
 
+test( 'The open picker preserves selection while its input is disabled', function() {
+
+    var picker = this.picker,
+        choice
+
+    picker.set( 'select', [2027, 4, 5] ).open()
+    choice = picker.$root.find( '[data-pick="' + new Date( 2027, 4, 12 ).getTime() + '"]' )
+    this.$input.prop( 'disabled', true )
+    choice.trigger( 'click' )
+    strictEqual( picker.get( 'select', 'yyyy-mm-dd' ), '2027-05-05', 'Disabled input preserves the date' )
+
+    this.$input.prop( 'disabled', false )
+    choice.trigger( 'click' )
+    strictEqual( picker.get( 'select', 'yyyy-mm-dd' ), '2027-05-12', 'Enabled input accepts the date' )
+})
+
 test( 'Picker properties', function() {
 
     var picker = this.picker
