@@ -99,6 +99,31 @@ test( 'Picker alternate API', function() {
 
 
 
+module( 'Array input names' )
+
+test( 'Hidden suffix precedes the array brackets', function() {
+    var $input = $INPUT.clone().attr( 'name', 'birthdays[]' ).appendTo( $DOM ),
+        picker = $input.pickadate({ formatSubmit: 'yyyy/mm/dd' }).pickadate( 'picker' )
+
+    strictEqual( picker._hidden.name, 'birthdays_submit[]' )
+    strictEqual( $input[0].name, 'birthdays[]' )
+    picker.stop()
+    $input.remove()
+})
+
+test( 'Custom hidden prefix and suffix with multiple array brackets', function() {
+    var $input = $INPUT.clone().attr( 'name', 'dates[][]' ).appendTo( $DOM ),
+        picker = $input.pickadate({
+            formatSubmit: 'yyyy/mm/dd',
+            hiddenPrefix: 'form_',
+            hiddenSuffix: '_iso'
+        }).pickadate( 'picker' )
+
+    strictEqual( picker._hidden.name, 'form_dates_iso[][]' )
+    picker.stop()
+    $input.remove()
+})
+
 module( 'Formatting setup', {
     setup: function() {
         $DOM.append( $INPUT.clone().attr( 'name', 'picker' ) )
